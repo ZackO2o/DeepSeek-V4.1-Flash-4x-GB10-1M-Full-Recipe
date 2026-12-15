@@ -337,6 +337,17 @@ Two conclusions we would have got wrong by reasoning instead of measuring:
   what a vision tower needs, so on this model family it is not a trade. Measured on a
   different lane, not reproduced on 4 nodes — see
   [`results/2026-09-17-two-node-exl3-lane.md`](results/2026-09-17-two-node-exl3-lane.md).
+* **A second 4×GB10 fleet reproduces the recipe and sits *higher* on the pool curve** (2026-09-17).
+  @koldfrontier re-derived `patches/gpu_worker_cachefix.py` against the tree at `e47aa780b` and found
+  **exactly the four hunks and nothing else** — the whole-file audit §5's rule asks for, mountable
+  as-is on that pin. Their `0.83` 1M boots pooled **1,992,707 tokens (1.90× the window)** against the
+  main README's own range 1,484,371 … 1,870,320 at 0.83–0.84, and their 300K / `0.80` boots ran
+  **1.11–1.35 M** where the main README's boot ran 648,717: consistently offset rather than noisy,
+  with host state at init again the dominant term. Their needle PASS at **993,435** prompt tokens came
+  **with graphs on** (962 tok/s), and their `MemAvailable` after a full 1M request (**10.3 GiB**)
+  matches the main README's fleet closely enough that the
+  issue thread now treats it as a property of the 1M profile rather than of a fleet. See
+  [`results/2026-09-17-second-4x-gb10-fleet-confirmation.md`](results/2026-09-17-second-4x-gb10-fleet-confirmation.md).
 
 ### 6.5 Decode at context depth (1M window, eager, 1024-token generations)
 
